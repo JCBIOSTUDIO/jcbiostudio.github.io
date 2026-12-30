@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://jcbiostudio.github.io/personal/">
+<link rel="image_src" href="https://jcbiostudio.github.io/wechat-icon.png">
+<meta name="description" content="Jiahao Chen — Research Specialist at CytoArchiLab, The University of Hong Kong. Super-resolution &amp; expansion microscopy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jiahao Chen">
+<meta property="og:title" content="Jiahao Chen — Cell Biology &amp; Microscopy">
+<meta property="og:description" content="Research Specialist at CytoArchiLab, The University of Hong Kong. Super-resolution &amp; expansion microscopy.">
+<meta property="og:url" content="https://jcbiostudio.github.io/wechat/personal/">
+<meta property="og:image" content="https://jcbiostudio.github.io/wechat-icon.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Jiahao Chen — JC">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jiahao Chen — Cell Biology &amp; Microscopy">
+<meta name="twitter:description" content="Research Specialist at CytoArchiLab, The University of Hong Kong. Super-resolution &amp; expansion microscopy.">
+<meta name="twitter:image" content="https://jcbiostudio.github.io/wechat-icon.png">
+<meta name="twitter:image:alt" content="Jiahao Chen — JC">
+<script>// Set the palette before the browser paints the page, including on direct links.
+(() => {
+  const root=document.documentElement;
+  const system=matchMedia('(prefers-color-scheme: dark)');
+  const key='jc-appearance';
+  function read(){
+    try{return localStorage.getItem(key)}catch{return null}
+  }
+  function apply(value){
+    const mode=['light','dark'].includes(value)?value:'system';
+    const theme=mode==='system'?(system.matches?'dark':'light'):mode;
+    const changed=theme!==root.dataset.theme;
+    root.dataset.mode=mode;
+    root.dataset.theme=theme;
+    if(changed)window.dispatchEvent(new Event('palettechange'));
+    document.querySelectorAll('[data-choice]').forEach(option=>{
+      option.setAttribute('aria-pressed',String(option.dataset.choice===mode));
+    });
+  }
+  apply(read());
+  system.addEventListener('change',()=>{if(root.dataset.mode==='system')apply('system')});
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)apply(read())});
+  window.addEventListener('pageshow',e=>{if(e.persisted)apply(read())});
+  document.addEventListener('DOMContentLoaded',()=>{
+    const picker=document.getElementById('appearance');
+    const trigger=document.getElementById('appearance-toggle');
+    const panel=document.getElementById('theme-options');
+    const options=Array.from(panel.querySelectorAll('button'));
+    apply(root.dataset.mode);
+    function show(open,restoreFocus=false){
+      panel.hidden=!open;
+      trigger.setAttribute('aria-expanded',String(open));
+      if(open)panel.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      else if(restoreFocus)trigger.focus({preventScroll:true});
+    }
+    trigger.onclick=()=>show(panel.hidden);
+    options.forEach(option=>option.onclick=()=>{
+      const mode=option.dataset.choice;
+      try{ localStorage.setItem(key,mode) }catch{}
+      apply(mode);
+      show(false,true);
+    });
+    picker.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!panel.hidden){show(false,true);return}
+      if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      if(panel.hidden){show(true);return}
+      const i=options.indexOf(document.activeElement);
+      const next=e.key==='Home'?0:e.key==='End'?options.length-1:i+(e.key==='ArrowUp'?-1:1);
+      options[(next+options.length)%options.length].focus();
+    });
+    function outside(e){if(!panel.hidden&&!picker.contains(e.target))show(false)}
+    document.addEventListener('pointerdown',outside);
+    document.addEventListener('focusin',outside);
+  });
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/jc.svg">
+<title>Jiahao Chen — Personal Interests (Not about science)</title>
+<script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh'</script>
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/personal/personal.css">
+<link rel="stylesheet" href="/theme.css">
+</head><body data-page="personal" data-title="个人兴趣（与科学无关）">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 6 10 7 10-7"/></symbol>
+<symbol id="theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2 19 19M5 19l1.8-1.8M17.2 6.8 19 5"/></symbol>
+<symbol id="theme-moon" viewBox="0 0 24 24"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></symbol>
+<symbol id="theme-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13.5" rx="2"/><path d="M12 17.5V21m-4 0h8M4.5 15 14 5.5" /><path fill="currentColor" stroke="none" d="M3 15V5h10Z"/></symbol>
+</defs></svg>
+
+<header class="wrap"><a class="brand" data-route href="/wechat/" aria-label="Jiahao Chen"><img src="/apple-touch-icon.png" width="32" height="32" alt=""></a>
+<nav id="nav"><a data-route href="/wechat/"><span class="en">Home</span><span class="zh">首页</span></a>
+<a data-route href="/wechat/research/"><span class="en">Research</span><span class="zh">研究方向</span></a>
+<a data-route href="/wechat/skills/"><span class="en">Skills</span><span class="zh">技能</span></a>
+<a data-route href="/wechat/lab-notes/"><span class="en">Lab notes</span><span class="zh">科研笔记</span></a>
+<a data-route href="/wechat/about/" class="current" aria-current="page"><span class="en">About</span><span class="zh">关于我</span></a></nav>
+<div class="right"><div id="appearance">
+  <button id="appearance-toggle" class="circle" aria-expanded="false" aria-controls="theme-options" aria-labelledby="theme-label">
+    <span id="theme-label" class="sr-theme"><span class="en">Appearance</span><span class="zh">外观</span></span>
+    <svg aria-hidden="true" class="theme-system"><use href="#theme-screen"/></svg>
+    <svg aria-hidden="true" class="theme-light"><use href="#theme-sun"/></svg>
+    <svg aria-hidden="true" class="theme-dark"><use href="#theme-moon"/></svg>
+  </button>
+  <div id="theme-options" hidden role="group" aria-labelledby="theme-label">
+    <button data-choice="light"><svg aria-hidden="true"><use href="#theme-sun"/></svg><span class="en">Light</span><span class="zh">浅色</span></button>
+    <button data-choice="dark"><svg aria-hidden="true"><use href="#theme-moon"/></svg><span class="en">Dark</span><span class="zh">深色</span></button>
+    <button data-choice="system"><svg aria-hidden="true"><use href="#theme-screen"/></svg><span class="en">Use system setting</span><span class="zh">跟随系统</span></button>
+  </div>
+</div>
+<button id="lang" aria-label="Switch to Chinese"><span>EN</span> / <span>中</span></button>
+<button class="outline" data-contact aria-haspopup="dialog"><svg aria-hidden="true"><use href="#mail"/></svg><span class="en">Email</span><span class="zh">邮箱</span></button>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div></header>
+<main class="wrap subpage personal">
+    <h1><span class="en">Personal Interests (Not about science)</span><span class="zh">个人兴趣（与科学无关）</span></h1>
+    <article class="essay badminton">
+      <figure><img src="/personal/2023_purdueopen-4.jpeg" width="682" height="1024" alt="Jiahao Chen mid-jump at the 2023 Purdue Open" data-alt="Jiahao Chen 在 2023 年普渡公开赛上腾空挥拍">
+      <figcaption><span class="en">Purdue Open, 2023</span><span class="zh">2023 年普渡公开赛</span></figcaption></figure>
+      <div><h2><span class="en">Badminton</span><span class="zh">羽毛球</span></h2>
+        <p><span class="en">I’ve played badminton for years—mostly singles, though I can hold my own in doubles too :) For two years, I led and captained the Michigan State University (Big Ten) badminton club and team. We finished 4th at the 2025 Yonex Eastern Collegiate tournament, and I couldn’t be prouder of the team.</span><span class="zh">打羽毛球很多年了，尤其擅长单打，当然双打也是会的 :) 此前我曾作为社长和队长，运营了两年密歇根州立大学（Big Ten）的羽毛球俱乐部与校队。我们在 2025 年 Yonex Eastern Collegiate 拿到了第四名，很为整个团队感到骄傲。</span></p>
+        <p><span class="en">Please feel free to <a href="mailto:jiahaochenalex@foxmail.com">reach out</a> if you’re ever in the Hong Kong area and want to play.</span><span class="zh">如果你也在香港附近想约球，随时欢迎<a href="mailto:jiahaochenalex@foxmail.com">联系我</a>。</span></p></div>
+    </article>
+
+    <article class="essay">
+      <div class="thumb"><canvas width="900" height="570" data-art="5" aria-hidden="true"></canvas></div>
+      <div><h2><span class="en">Tiny Court</span><span class="zh">微型法庭</span></h2>
+        <p><span class="en">I preside over a tiny courtroom for disputes too trivial for real courts yet too irritating to let go. Email me your case—I will personally review the evidence and issue a written verdict.</span><span class="zh">我经营着一座微型法庭，专门审理那些大法院懒得管、但当事人咽不下气的小案子。欢迎发邮件递交诉状，我会亲自开庭审理，并出具一份正式的书面裁决。</span></p>
+        <p class="policy"><span class="en">Zero legal authority · No appeals · 100% human judgment.</span><span class="zh">本庭不具备任何法律效力 · 不接受上诉 · 100% 人工审判。</span></p>
+        <details class="sample">
+          <summary><span class="en">Sample Verdict</span><span class="zh">判决书样本</span></summary>
+          <dl><dt><span class="en">Case No.</span><span class="zh">案件编号</span></dt><dd><span class="en">TC-2026-001</span><span class="zh">TC-2026-001</span></dd><dt><span class="en">Defendant</span><span class="zh">被告</span></dt><dd><span class="en">The snooze button</span><span class="zh">闹钟的贪睡按钮</span></dd><dt><span class="en">Verdict</span><span class="zh">裁决</span></dt><dd><span class="en">Guilty</span><span class="zh">有罪</span></dd><dt><span class="en">Sentence</span><span class="zh">判罚</span></dt><dd><span class="en">Permanent removal from the alarm clock</span><span class="zh">永久移出闹钟界面</span></dd><dt><span class="en">Reasoning</span><span class="zh">判决理由</span></dt><dd><span class="en">Five more minutes have never been five more minutes.</span><span class="zh">所谓的“再睡五分钟”，从来都不是五分钟。</span></dd></dl>
+        </details>
+        <a class="file-request en" href="mailto:jcbio@dotmail.com?subject=%5BTiny%20Court%5D%20Case%20Filing&amp;body=Defendant%3A%20%0D%0A%0D%0AComplaint%3A%20%0D%0A%0D%0AEvidence%3A%20"><svg aria-hidden="true"><use href="#mail"/></svg>File a case</a><a class="file-request zh" href="mailto:jcbio@dotmail.com?subject=%5BTiny%20Court%5D%20Case%20Filing&amp;body=%E8%A2%AB%E5%91%8A%EF%BC%9A%0D%0A%0D%0A%E6%8E%A7%E8%AF%89%E4%BA%8B%E9%A1%B9%EF%BC%9A%0D%0A%0D%0A%E8%AF%81%E6%8D%AE%EF%BC%9A"><svg aria-hidden="true"><use href="#mail"/></svg>提交诉状</a>
+      </div></article><article class="essay">
+      <div class="thumb"><canvas width="900" height="570" data-art="6" aria-hidden="true"></canvas></div>
+      <div><h2><span class="en">100% Human Desk</span><span class="zh">纯人工答疑台</span></h2>
+        <p><span class="en">In an era where almost every text box is answered by an LLM, I keep a small corner of the internet strictly human. Ask me anything unrelated to science—everyday dilemmas, or a completely useless thought experiment.</span><span class="zh">在几乎所有对话框背后都是大语言模型的今天，我在网页角落保留了一个纯人工答疑窗口。你可以问任何与科研无关的问题——日常纠结，或者一个毫无意义的脑洞。</span></p>
+        <p class="policy"><span class="en">Every response is personally written by me, without AI assistance. Please allow up to 14 business days for a reply.</span><span class="zh">所有问题均由本人亲自答复，不使用 AI 生成回复。最长回复时间为 14 个工作日。</span></p>
+        <details class="sample">
+          <summary><span class="en">Sample Reply</span><span class="zh">人工回执样本</span></summary>
+          <dl><dt><span class="en">Ticket</span><span class="zh">工单编号</span></dt><dd><span class="en">HD-2026-001</span><span class="zh">HD-2026-001</span></dd><dt><span class="en">Question</span><span class="zh">问题</span></dt><dd><span class="en">Should I get an air fryer?</span><span class="zh">我应该买一个空气炸锅吗？</span></dd><dt><span class="en">Reply</span><span class="zh">回复</span></dt><dd><span class="en">Do you have somewhere to put it?</span><span class="zh">你有地方放吗？</span></dd><dt><span class="en">Turnaround</span><span class="zh">处理时间</span></dt><dd><span class="en">11 business days</span><span class="zh">11 个工作日</span></dd></dl>
+        </details>
+        <a class="file-request en" href="mailto:jcbio@dotmail.com?subject=%5B100%25%20Human%20Desk%5D%20Question&amp;body=Question%3A%20"><svg aria-hidden="true"><use href="#mail"/></svg>Ask a human</a><a class="file-request zh" href="mailto:jcbio@dotmail.com?subject=%5B100%25%20Human%20Desk%5D%20Question&amp;body=%E6%8F%90%E9%97%AE%E5%86%85%E5%AE%B9%EF%BC%9A"><svg aria-hidden="true"><use href="#mail"/></svg>发来提问</a>
+      </div></article>
+    <aside class="dot-note"><span class="en">Dot, my AI assistant, handles incoming mail, sorting, and reminders only. All judicial authority and the exclusive right to respond remain vested in me.</span><span class="zh">Dot（我的 AI 助理）仅负责收件、分类与提醒。审判权与答复权完全归本人所有。</span></aside>
+    <div class="aside-link"><a data-route href="/wechat/about/"><span class="en">Back to About</span><span class="zh">返回关于我</span></a></div>
+  </main>
+<footer class="wrap"><span>© 2026 Jiahao Chen · CytoArchiLab, The University of Hong Kong</span><div class="quick"><button class="inline-email" data-contact aria-haspopup="dialog"><span class="en">Email</span><span class="zh">邮箱</span></button><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/jiahao-chen-36007332a" target="_blank" rel="noopener noreferrer">LinkedIn</a><span aria-hidden="true">·</span><span class="cv-link"><a href="/files/Jiahao-Chen-CV.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a></span></div></footer>
+<dialog id="contact" aria-labelledby="email-heading">
+<button class="circle" id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+<h2 id="email-heading"><span class="en">Email</span><span class="zh">电子邮箱</span></h2>
+<div class="addresses">
+<div><span data-zh="首选 · 机构邮箱">Preferred · Institutional</span><a href="mailto:chenj194@msu.edu">chenj194@msu.edu</a></div>
+<div><span data-zh="备用邮箱">Alternative</span><a href="mailto:jiahaochenalex@foxmail.com">jiahaochenalex@foxmail.com</a></div>
+</div>
+<div class="sig-line"><h3><span class="en">Email signature</span><span class="zh">邮件签名</span></h3><button id="copy" aria-live="polite" data-zh="复制签名">Copy signature</button></div>
+<div id="signature" lang="en" tabindex="0">Jiahao Chen
+Research Specialist
+CytoArchiLab, Faculty of Dentistry, The University of Hong Kong
+chenj194@msu.edu</div></dialog>
+<script src="/site.js"></script><script src="/art.js"></script><script src="/wechat.js" data-endpoint=""></script></body></html>

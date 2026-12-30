@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://jcbiostudio.github.io/">
+<link rel="image_src" href="https://jcbiostudio.github.io/og-image.png">
+<meta name="description" content="Jiahao Chen — Research Specialist at CytoArchiLab, Faculty of Dentistry, The University of Hong Kong. Super-resolution and expansion microscopy at the nanoscale.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jiahao Chen">
+<meta property="og:title" content="Jiahao Chen — Cell Biology &amp; Microscopy">
+<meta property="og:description" content="Research Specialist at CytoArchiLab, Faculty of Dentistry, The University of Hong Kong. Super-resolution and expansion microscopy at the nanoscale.">
+<meta property="og:url" content="https://jcbiostudio.github.io/">
+<meta property="og:image" content="https://jcbiostudio.github.io/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jiahao Chen · B.S., Research Specialist at CytoArchiLab, The University of Hong Kong">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jiahao Chen — Cell Biology &amp; Microscopy">
+<meta name="twitter:description" content="Research Specialist at CytoArchiLab, Faculty of Dentistry, The University of Hong Kong. Super-resolution and expansion microscopy at the nanoscale.">
+<meta name="twitter:image" content="https://jcbiostudio.github.io/og-image.png">
+<meta name="twitter:image:alt" content="Jiahao Chen · B.S., Research Specialist at CytoArchiLab, The University of Hong Kong">
+<script>// Set the palette before the browser paints the page, including on direct links.
+(() => {
+  const root=document.documentElement;
+  const system=matchMedia('(prefers-color-scheme: dark)');
+  const key='jc-appearance';
+  function read(){
+    try{return localStorage.getItem(key)}catch{return null}
+  }
+  function apply(value){
+    const mode=['light','dark'].includes(value)?value:'system';
+    const theme=mode==='system'?(system.matches?'dark':'light'):mode;
+    const changed=theme!==root.dataset.theme;
+    root.dataset.mode=mode;
+    root.dataset.theme=theme;
+    if(changed)window.dispatchEvent(new Event('palettechange'));
+    document.querySelectorAll('[data-choice]').forEach(option=>{
+      option.setAttribute('aria-pressed',String(option.dataset.choice===mode));
+    });
+  }
+  apply(read());
+  system.addEventListener('change',()=>{if(root.dataset.mode==='system')apply('system')});
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)apply(read())});
+  window.addEventListener('pageshow',e=>{if(e.persisted)apply(read())});
+  document.addEventListener('DOMContentLoaded',()=>{
+    const picker=document.getElementById('appearance');
+    const trigger=document.getElementById('appearance-toggle');
+    const panel=document.getElementById('theme-options');
+    const options=Array.from(panel.querySelectorAll('button'));
+    apply(root.dataset.mode);
+    function show(open,restoreFocus=false){
+      panel.hidden=!open;
+      trigger.setAttribute('aria-expanded',String(open));
+      if(open)panel.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      else if(restoreFocus)trigger.focus({preventScroll:true});
+    }
+    trigger.onclick=()=>show(panel.hidden);
+    options.forEach(option=>option.onclick=()=>{
+      const mode=option.dataset.choice;
+      try{ localStorage.setItem(key,mode) }catch{}
+      apply(mode);
+      show(false,true);
+    });
+    picker.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!panel.hidden){show(false,true);return}
+      if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      if(panel.hidden){show(true);return}
+      const i=options.indexOf(document.activeElement);
+      const next=e.key==='Home'?0:e.key==='End'?options.length-1:i+(e.key==='ArrowUp'?-1:1);
+      options[(next+options.length)%options.length].focus();
+    });
+    function outside(e){if(!panel.hidden&&!picker.contains(e.target))show(false)}
+    document.addEventListener('pointerdown',outside);
+    document.addEventListener('focusin',outside);
+  });
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/jc.svg">
+<title>Jiahao Chen — Cell Biology &amp; Microscopy</title>
+<script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh'</script>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/theme.css">
+</head><body data-page="" data-title="细胞生物学与显微成像">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 6 10 7 10-7"/></symbol>
+<symbol id="theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2 19 19M5 19l1.8-1.8M17.2 6.8 19 5"/></symbol>
+<symbol id="theme-moon" viewBox="0 0 24 24"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></symbol>
+<symbol id="theme-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13.5" rx="2"/><path d="M12 17.5V21m-4 0h8M4.5 15 14 5.5" /><path fill="currentColor" stroke="none" d="M3 15V5h10Z"/></symbol>
+</defs></svg>
+
+<header class="wrap"><a class="brand" data-route href="/" aria-label="Jiahao Chen"><img src="/jc.svg" width="32" height="32" alt=""></a>
+<nav id="nav"><a data-route href="/" class="current" aria-current="page"><span class="en">Home</span><span class="zh">首页</span></a>
+<a data-route href="/research/"><span class="en">Research</span><span class="zh">研究方向</span></a>
+<a data-route href="/skills/"><span class="en">Skills</span><span class="zh">技能</span></a>
+<a data-route href="/lab-notes/"><span class="en">Lab notes</span><span class="zh">科研笔记</span></a>
+<a data-route href="/about/"><span class="en">About</span><span class="zh">关于我</span></a></nav>
+<div class="right"><div id="appearance">
+  <button id="appearance-toggle" class="circle" aria-expanded="false" aria-controls="theme-options" aria-labelledby="theme-label">
+    <span id="theme-label" class="sr-theme"><span class="en">Appearance</span><span class="zh">外观</span></span>
+    <svg aria-hidden="true" class="theme-system"><use href="#theme-screen"/></svg>
+    <svg aria-hidden="true" class="theme-light"><use href="#theme-sun"/></svg>
+    <svg aria-hidden="true" class="theme-dark"><use href="#theme-moon"/></svg>
+  </button>
+  <div id="theme-options" hidden role="group" aria-labelledby="theme-label">
+    <button data-choice="light"><svg aria-hidden="true"><use href="#theme-sun"/></svg><span class="en">Light</span><span class="zh">浅色</span></button>
+    <button data-choice="dark"><svg aria-hidden="true"><use href="#theme-moon"/></svg><span class="en">Dark</span><span class="zh">深色</span></button>
+    <button data-choice="system"><svg aria-hidden="true"><use href="#theme-screen"/></svg><span class="en">Use system setting</span><span class="zh">跟随系统</span></button>
+  </div>
+</div>
+<button id="lang" aria-label="Switch to Chinese"><span>EN</span> / <span>中</span></button>
+<button class="outline" data-contact aria-haspopup="dialog"><svg aria-hidden="true"><use href="#mail"/></svg><span class="en">Email</span><span class="zh">邮箱</span></button>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div></header>
+<main id="home">
+<section class="hero wrap">
+<div class="intro">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="3" width="5" height="10" rx="1.25" transform="rotate(25 12 8)"/><path d="m14.5 2 1 .45m-6 11.3 1.8.8M5 17h9M3 21h18M7 21v-4m8.3-9.5A6.9 6.9 0 0 1 14 21"/></svg><span class="en">A picture worth a thousand words.</span><span class="zh">一图胜千言。</span></div>
+<h1>Jiahao Chen<span class="degree"> B.S.</span></h1>
+<div class="affiliation">
+<strong>Research Specialist</strong>
+<div><span class="en"><a href="https://cytoarchilab.org/" target="_blank" rel="noopener noreferrer">@CytoArchiLab</a> · Applied Oral Sciences and Community Dental Care</span><span class="zh">应用口腔科学与社区牙科护理学部 · <a href="https://cytoarchilab.org/" target="_blank" rel="noopener noreferrer">@CytoArchiLab</a></span></div>
+<div><span class="en">Faculty of Dentistry, The University of Hong Kong</span><span class="zh">香港大学牙医学院</span></div></div>
+<p class="focus"><span class="en">I use super-resolution and expansion microscopy to resolve biological ultrastructure at the nanoscale and uncover how molecular architecture shapes cellular function.</span><span class="zh">我用超分辨与膨胀显微技术，在纳米尺度解析生物超微结构，揭示结构排布背后的生物学机制。</span></p>
+<div class="quick"><button class="inline-email" data-contact aria-haspopup="dialog"><span class="en">Email</span><span class="zh">邮箱</span></button>
+<a href="https://www.linkedin.com/in/jiahao-chen-36007332a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<span class="cv-link"><a href="/files/Jiahao-Chen-CV.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a><small><span class="en">Updated Oct 2026</span><span class="zh">2026 年 10 月更新</span></small></span></div>
+<div class="advisors"><span><span class="en">Advisor: </span><span class="zh">导师：</span><a href="https://cytoarchilab.org/" target="_blank" rel="noopener noreferrer"><span class="en">Yuhui Li</span><span class="zh">李宇辉（Yuhui Li）</span></a></span> <span><span class="en">Former Advisor: </span><span class="zh">前任导师：</span><a href="https://plantbiology.natsci.msu.edu/faculty_and_research/ding-lab/" target="_blank" rel="noopener noreferrer"><span class="en">Shi-You Ding</span><span class="zh">丁世友（Shi-You Ding）</span></a></span></div>
+</div>
+<div class="stage">
+<canvas id="model" tabindex="0" aria-label="Illustrative centriole. Drag or use the arrow keys to rotate."></canvas>
+<div class="controls"><div class="legend"><strong data-zh="中心粒">Centriole</strong><small data-zh="三维示意 · 拖动旋转">3D illustration · Drag to rotate</small></div>
+<button class="circle" id="play" data-pause="Pause" data-play="Play"><svg viewBox="0 0 24 24"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="M7 5v14l11-7Z"/></svg></button>
+<button class="circle" id="expand" aria-label="Expand"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
+</div></section>
+<section class="wrap bio">
+<div class="bio-heading"><h2><span class="en">Biography</span><span class="zh">个人简介</span></h2></div>
+<div class="reading">
+<p><span class="en">I am a Research Specialist in Prof. Yuhui Li’s CytoArchiLab at the Faculty of Dentistry, The University of Hong Kong. I use nanoscale fluorescence imaging and ultrastructure expansion microscopy (U-ExM) to study the molecular architecture of centrioles and the cytoskeleton. I also test whether samples expand equally in all directions and how well preparation preserves the structures I measure.</span><span class="zh">我在香港大学牙医学院李宇辉教授的 CytoArchiLab 担任 Research Specialist。我利用纳米尺度荧光成像和超微结构膨胀显微技术（U-ExM）研究中心粒与细胞骨架的分子构架，同时检验样品在各个方向上的膨胀是否一致，以及制样过程能否保留结构原貌。</span></p>
+<p><span class="en">I want to develop expansion and super-resolution microscopy methods that work across biological systems. My goal is to understand how the arrangement of macromolecules shapes the mechanics and spatial organization of cells.</span><span class="zh">未来，我希望改进膨胀显微与超分辨成像方法，并将其应用于不同的生物体系，研究大分子的纳米尺度排列如何影响细胞力学与空间组织。</span></p>
+<p><span class="en">I earned my </span><span class="zh">我于 2026 年毕业于密歇根州立大学（Michigan State University），获</span><span class="en">B.S. in Biochemistry and Molecular Biology</span><span class="zh">生物化学与分子生物学理学学士（B.S.）</span><span class="en"> from Michigan State University in 2026. In Prof. Shi-You Ding’s lab, I used fluorescence tracking and atomic force microscopy (AFM) to study plant cell wall assembly and the dynamics of cellulose synthase in <i>Arabidopsis</i>.</span><span class="zh">学位。本科期间，我在丁世友（Shi-You Ding）教授课题组通过荧光追踪与原子力显微镜（AFM）研究植物细胞壁组装和拟南芥纤维素合酶的动态。</span></p>
+<div class="related"><a data-route href="/research/"><span class="en">Research</span><span class="zh">研究方向</span></a><a data-route href="/skills/"><span class="en">Skills</span><span class="zh">技能</span></a><a data-route href="/lab-notes/"><span class="en">Lab notes</span><span class="zh">科研笔记</span></a><a data-route href="/about/"><span class="en">About</span><span class="zh">关于我</span></a></div>
+</div></section>
+<section class="wrap news" aria-labelledby="news-title">
+<h2 id="news-title"><span class="en">News</span><span class="zh">动态</span></h2>
+<ol id="news-list"><li><time datetime="2027-01"><span class="en">Jan 2027</span><span class="zh">2027.01</span></time><p><span class="en">Joined <a href="https://cytoarchilab.org/" target="_blank" rel="noopener noreferrer">CytoArchiLab</a> at the Faculty of Dentistry, The University of Hong Kong, as a Research Specialist.</span><span class="zh">加入香港大学牙医学院 <a href="https://cytoarchilab.org/" target="_blank" rel="noopener noreferrer">CytoArchiLab</a>，担任 Research Specialist。</span></p></li>
+<li><time datetime="2026-12"><span class="en">Dec 2026</span><span class="zh">2026.12</span></time><p><span class="en">Launched my personal academic website.</span><span class="zh">上线个人学术主页。</span></p></li>
+<li><time datetime="2026-05"><span class="en">May 2026</span><span class="zh">2026.05</span></time><p><span class="en">Graduated from Michigan State University with a B.S. in Biochemistry and Molecular Biology.</span><span class="zh">毕业于密歇根州立大学（MSU），获生物化学与分子生物学理学学士学位。</span></p></li></ol>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Jiahao Chen · CytoArchiLab, The University of Hong Kong</span><div class="quick"><button class="inline-email" data-contact aria-haspopup="dialog"><span class="en">Email</span><span class="zh">邮箱</span></button><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/jiahao-chen-36007332a" target="_blank" rel="noopener noreferrer">LinkedIn</a><span aria-hidden="true">·</span><span class="cv-link"><a href="/files/Jiahao-Chen-CV.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a></span></div></footer>
+<dialog id="contact" aria-labelledby="email-heading">
+<button class="circle" id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+<h2 id="email-heading"><span class="en">Email</span><span class="zh">电子邮箱</span></h2>
+<div class="addresses">
+<div><span data-zh="首选 · 机构邮箱">Preferred · Institutional</span><a href="mailto:chenj194@msu.edu">chenj194@msu.edu</a></div>
+<div><span data-zh="备用邮箱">Alternative</span><a href="mailto:jiahaochenalex@foxmail.com">jiahaochenalex@foxmail.com</a></div>
+</div>
+<div class="sig-line"><h3><span class="en">Email signature</span><span class="zh">邮件签名</span></h3><button id="copy" aria-live="polite" data-zh="复制签名">Copy signature</button></div>
+<div id="signature" lang="en" tabindex="0">Jiahao Chen
+Research Specialist
+CytoArchiLab, Faculty of Dentistry, The University of Hong Kong
+chenj194@msu.edu</div></dialog>
+<script src="/site.js"></script><script src="/art.js"></script><script src="/wechat.js" data-endpoint=""></script></body></html>

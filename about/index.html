@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://jcbiostudio.github.io/about/">
+<link rel="image_src" href="https://jcbiostudio.github.io/og-image.png">
+<meta name="description" content="Jiahao Chen — Research Specialist at CytoArchiLab, Faculty of Dentistry, The University of Hong Kong. Super-resolution and expansion microscopy at the nanoscale.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jiahao Chen">
+<meta property="og:title" content="Jiahao Chen — Cell Biology &amp; Microscopy">
+<meta property="og:description" content="Research Specialist at CytoArchiLab, Faculty of Dentistry, The University of Hong Kong. Super-resolution and expansion microscopy at the nanoscale.">
+<meta property="og:url" content="https://jcbiostudio.github.io/">
+<meta property="og:image" content="https://jcbiostudio.github.io/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jiahao Chen · B.S., Research Specialist at CytoArchiLab, The University of Hong Kong">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jiahao Chen — Cell Biology &amp; Microscopy">
+<meta name="twitter:description" content="Research Specialist at CytoArchiLab, Faculty of Dentistry, The University of Hong Kong. Super-resolution and expansion microscopy at the nanoscale.">
+<meta name="twitter:image" content="https://jcbiostudio.github.io/og-image.png">
+<meta name="twitter:image:alt" content="Jiahao Chen · B.S., Research Specialist at CytoArchiLab, The University of Hong Kong">
+<script>// Set the palette before the browser paints the page, including on direct links.
+(() => {
+  const root=document.documentElement;
+  const system=matchMedia('(prefers-color-scheme: dark)');
+  const key='jc-appearance';
+  function read(){
+    try{return localStorage.getItem(key)}catch{return null}
+  }
+  function apply(value){
+    const mode=['light','dark'].includes(value)?value:'system';
+    const theme=mode==='system'?(system.matches?'dark':'light'):mode;
+    const changed=theme!==root.dataset.theme;
+    root.dataset.mode=mode;
+    root.dataset.theme=theme;
+    if(changed)window.dispatchEvent(new Event('palettechange'));
+    document.querySelectorAll('[data-choice]').forEach(option=>{
+      option.setAttribute('aria-pressed',String(option.dataset.choice===mode));
+    });
+  }
+  apply(read());
+  system.addEventListener('change',()=>{if(root.dataset.mode==='system')apply('system')});
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)apply(read())});
+  window.addEventListener('pageshow',e=>{if(e.persisted)apply(read())});
+  document.addEventListener('DOMContentLoaded',()=>{
+    const picker=document.getElementById('appearance');
+    const trigger=document.getElementById('appearance-toggle');
+    const panel=document.getElementById('theme-options');
+    const options=Array.from(panel.querySelectorAll('button'));
+    apply(root.dataset.mode);
+    function show(open,restoreFocus=false){
+      panel.hidden=!open;
+      trigger.setAttribute('aria-expanded',String(open));
+      if(open)panel.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      else if(restoreFocus)trigger.focus({preventScroll:true});
+    }
+    trigger.onclick=()=>show(panel.hidden);
+    options.forEach(option=>option.onclick=()=>{
+      const mode=option.dataset.choice;
+      try{ localStorage.setItem(key,mode) }catch{}
+      apply(mode);
+      show(false,true);
+    });
+    picker.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!panel.hidden){show(false,true);return}
+      if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      if(panel.hidden){show(true);return}
+      const i=options.indexOf(document.activeElement);
+      const next=e.key==='Home'?0:e.key==='End'?options.length-1:i+(e.key==='ArrowUp'?-1:1);
+      options[(next+options.length)%options.length].focus();
+    });
+    function outside(e){if(!panel.hidden&&!picker.contains(e.target))show(false)}
+    document.addEventListener('pointerdown',outside);
+    document.addEventListener('focusin',outside);
+  });
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/jc.svg">
+<title>Jiahao Chen — About</title>
+<script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh'</script>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/theme.css">
+</head><body data-page="about" data-title="关于我">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 6 10 7 10-7"/></symbol>
+<symbol id="theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2 19 19M5 19l1.8-1.8M17.2 6.8 19 5"/></symbol>
+<symbol id="theme-moon" viewBox="0 0 24 24"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></symbol>
+<symbol id="theme-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13.5" rx="2"/><path d="M12 17.5V21m-4 0h8M4.5 15 14 5.5" /><path fill="currentColor" stroke="none" d="M3 15V5h10Z"/></symbol>
+</defs></svg>
+
+<header class="wrap"><a class="brand" data-route href="/" aria-label="Jiahao Chen"><img src="/jc.svg" width="32" height="32" alt=""></a>
+<nav id="nav"><a data-route href="/"><span class="en">Home</span><span class="zh">首页</span></a>
+<a data-route href="/research/"><span class="en">Research</span><span class="zh">研究方向</span></a>
+<a data-route href="/skills/"><span class="en">Skills</span><span class="zh">技能</span></a>
+<a data-route href="/lab-notes/"><span class="en">Lab notes</span><span class="zh">科研笔记</span></a>
+<a data-route href="/about/" class="current" aria-current="page"><span class="en">About</span><span class="zh">关于我</span></a></nav>
+<div class="right"><div id="appearance">
+  <button id="appearance-toggle" class="circle" aria-expanded="false" aria-controls="theme-options" aria-labelledby="theme-label">
+    <span id="theme-label" class="sr-theme"><span class="en">Appearance</span><span class="zh">外观</span></span>
+    <svg aria-hidden="true" class="theme-system"><use href="#theme-screen"/></svg>
+    <svg aria-hidden="true" class="theme-light"><use href="#theme-sun"/></svg>
+    <svg aria-hidden="true" class="theme-dark"><use href="#theme-moon"/></svg>
+  </button>
+  <div id="theme-options" hidden role="group" aria-labelledby="theme-label">
+    <button data-choice="light"><svg aria-hidden="true"><use href="#theme-sun"/></svg><span class="en">Light</span><span class="zh">浅色</span></button>
+    <button data-choice="dark"><svg aria-hidden="true"><use href="#theme-moon"/></svg><span class="en">Dark</span><span class="zh">深色</span></button>
+    <button data-choice="system"><svg aria-hidden="true"><use href="#theme-screen"/></svg><span class="en">Use system setting</span><span class="zh">跟随系统</span></button>
+  </div>
+</div>
+<button id="lang" aria-label="Switch to Chinese"><span>EN</span> / <span>中</span></button>
+<button class="outline" data-contact aria-haspopup="dialog"><svg aria-hidden="true"><use href="#mail"/></svg><span class="en">Email</span><span class="zh">邮箱</span></button>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div></header>
+<main class="wrap subpage"><h1><span class="en">About</span><span class="zh">关于我</span></h1>
+<div class="about-row"><h2><span class="en">Education &amp; Appointments</span><span class="zh">教育与任职</span></h2>
+<div>
+<section><h3><span class="en">The University of Hong Kong</span><span class="zh">香港大学</span></h3>
+<p>Research Specialist · <a href="https://cytoarchilab.org/" target="_blank" rel="noopener noreferrer">CytoArchiLab</a></p><p><span class="en">Applied Oral Sciences and Community Dental Care, Faculty of Dentistry</span><span class="zh">牙医学院 · 应用口腔科学与社区牙科护理学部</span></p>
+<p><span class="en">Advisor: </span><span class="zh">导师：</span><a href="https://cytoarchilab.org/" target="_blank" rel="noopener noreferrer"><span class="en">Yuhui Li</span><span class="zh">李宇辉（Yuhui Li）</span></a></p></section>
+<section><h3><span class="en">Michigan State University</span><span class="zh">密歇根州立大学</span></h3><p><span class="en">B.S. in Biochemistry and Molecular Biology</span><span class="zh">生物化学与分子生物学理学学士（B.S.）</span> · <span class="en">May 2026</span><span class="zh">2026 年 5 月</span></p>
+<p><span class="en">Undergraduate Research Assistant, Department of Plant Biology</span><span class="zh">植物生物学系本科科研助理</span> · <span class="en">Sep 2024 – May 2026</span><span class="zh">2024 年 9 月至 2026 年 5 月</span></p>
+<p><span class="en">Former Advisor: </span><span class="zh">前任导师：</span><a href="https://plantbiology.natsci.msu.edu/faculty_and_research/ding-lab/" target="_blank" rel="noopener noreferrer"><span class="en">Shi-You Ding</span><span class="zh">丁世友（Shi-You Ding）</span></a></p></section>
+</div></div>
+<div class="about-row"><h2><span class="en">Presentations &amp; Outputs</span><span class="zh">报告与成果</span></h2><div>
+<section><h3><span class="en">Utility model patent</span><span class="zh">实用新型专利</span></h3><p><span class="en">Portable cold storage device using porous ceramics</span><span class="zh">基于多孔陶瓷的便携式冷藏装置</span> · ZL 2020 2 1012787.0</p></section></div></div>
+<div class="about-row"><h2><span class="en">Academic Profiles</span><span class="zh">学术主页</span></h2><div class="related"><a href="https://www.linkedin.com/in/jiahao-chen-36007332a" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
+<div class="aside-link"><a data-route href="/personal/"><span class="en">Personal Interests (Not about science)</span><span class="zh">个人兴趣（与科学无关）</span></a></div></main>
+<footer class="wrap"><span>© 2026 Jiahao Chen · CytoArchiLab, The University of Hong Kong</span><div class="quick"><button class="inline-email" data-contact aria-haspopup="dialog"><span class="en">Email</span><span class="zh">邮箱</span></button><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/jiahao-chen-36007332a" target="_blank" rel="noopener noreferrer">LinkedIn</a><span aria-hidden="true">·</span><span class="cv-link"><a href="/files/Jiahao-Chen-CV.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a></span></div></footer>
+<dialog id="contact" aria-labelledby="email-heading">
+<button class="circle" id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+<h2 id="email-heading"><span class="en">Email</span><span class="zh">电子邮箱</span></h2>
+<div class="addresses">
+<div><span data-zh="首选 · 机构邮箱">Preferred · Institutional</span><a href="mailto:chenj194@msu.edu">chenj194@msu.edu</a></div>
+<div><span data-zh="备用邮箱">Alternative</span><a href="mailto:jiahaochenalex@foxmail.com">jiahaochenalex@foxmail.com</a></div>
+</div>
+<div class="sig-line"><h3><span class="en">Email signature</span><span class="zh">邮件签名</span></h3><button id="copy" aria-live="polite" data-zh="复制签名">Copy signature</button></div>
+<div id="signature" lang="en" tabindex="0">Jiahao Chen
+Research Specialist
+CytoArchiLab, Faculty of Dentistry, The University of Hong Kong
+chenj194@msu.edu</div></dialog>
+<script src="/site.js"></script><script src="/wechat.js" data-endpoint=""></script></body></html>

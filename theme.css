@@ -1,0 +1,110 @@
+/* Appearance picker, shared by all routes. */
+:root {
+  --surface:#f9fbff;
+  --raised:#fff;
+  --wash:#e7f1fb;
+  --selected:#e1efff;
+  --rule:#b6c9dc;
+}
+#appearance{position:relative}
+.sr-theme{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#appearance-toggle{width:40px;height:40px}
+#appearance-toggle svg{display:none;width:20px;height:20px}
+[data-mode=light] #appearance-toggle .theme-light,
+[data-mode=dark] #appearance-toggle .theme-dark,
+[data-mode=system] #appearance-toggle .theme-system{display:block}
+#appearance-toggle[aria-expanded=true]{color:var(--accent);background:var(--selected)}
+#theme-options{position:absolute;z-index:8;inset:calc(100% + 8px) -10px auto auto;width:14rem;max-width:90vw;
+  padding:6px;border:var(--stroke);border-radius:9px;background:var(--surface);
+  box-shadow:0 10px 32px #06152d26,0 2px 6px #03173314}
+#theme-options button{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;min-height:44px;text-align:left;
+  border-radius:5px;font-size:.94rem;line-height:1.35}
+#theme-options button:hover{background:var(--wash)}
+#theme-options button[aria-pressed=true]{background:var(--selected);color:var(--text);font-weight:600}
+#theme-options button[aria-pressed=true]::after{content:"";width:6px;height:11px;border:solid var(--accent);
+  border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-left:auto}
+#theme-options button:focus-visible{outline-offset:-2px}
+#theme-options svg{flex:none}
+@media(max-width:1100px) and (min-width:861px){
+  .brand{margin-right:10px}
+  .right{gap:6px}
+  nav a{padding-inline:7px}
+}
+@media(max-width:860px){
+  #appearance{position:static}
+  #theme-options{top:calc(100% - 2px);right:0}
+}
+@media(max-width:359px){
+  .right{gap:2px}
+  #lang{gap:5px;padding-inline:6px}
+  .outline{padding-inline:8px}
+}
+/* Night palette. Keep the JC mark and scientific images in their original colors. */
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#101418;--surface:#18212b;--raised:#202c39;
+  --wash:#293b4d;--selected:#1f3c57;--rule:#526981;
+  --accent:#60b5f5;--hover:#a3daff;--text:#e6edf3;--body:#c9d5e2;--muted:#a6b6c7;
+  --line:#a7c2dc33;--card:0 2px 6px #0003;--lift:0 10px 26px #0006;
+}
+[data-theme=dark] body{background:linear-gradient(120deg,#101418 15%,#101821 67%,#111720)}
+[data-theme=dark] header:before{background:linear-gradient(105deg,#10161df7,#121e2bf2);border-color:var(--line)}
+[data-theme=dark] nav{color:var(--body)}
+[data-theme=dark] :is(nav a:hover,#lang:hover,#menu:hover,.circle:hover,.outline:hover){background:var(--wash)}
+[data-theme=dark] :is(.current,.eyebrow,.topic){color:var(--accent)}
+[data-theme=dark] #lang{color:var(--muted)}
+html[lang=en][data-theme=dark] #lang span:first-child,
+html[lang=zh][data-theme=dark] #lang span:last-child{color:var(--accent)}
+[data-theme=dark] .outline{background:var(--raised);border-color:var(--line)}
+[data-theme=dark] .hero:before,[data-theme=dark] .subpage:before{
+  background-image:url('/fold-dark.svg');background-color:var(--bg);border-color:var(--line)
+}
+[data-theme=dark] :is(h1,.news h2,.affiliation strong){color:#f0f6ff}
+[data-theme=dark] .affiliation{color:#b1c1d2}
+[data-theme=dark] :is(.intro .focus,.reading p,.project p,.essay p,.about-row p,#signature,#news-list p,.lede,dialog p){color:var(--body)}
+[data-theme=dark] .project .question{color:var(--text)}
+[data-theme=dark] :is(.lab,.cv-link small,.advisors,#news-list time,footer){color:var(--muted)}
+[data-theme=dark] :is(footer,#news-list li+li){border-color:var(--line)}
+[data-theme=dark] footer .quick [aria-hidden]{color:var(--muted)}
+[data-theme=dark] :is(.quick a,.quick button,.related a,.subpage a:not(.photo,.file-request),#copy,dialog a){color:var(--accent);text-decoration-color:#557fa4}
+[data-theme=dark] :is(.quick a,.quick button,.related a,.subpage a:not(.photo,.file-request),#copy,dialog a,#news-list a,.advisors a,.affiliation a,#news-toggle):hover{color:var(--hover);text-decoration-color:currentColor}
+[data-theme=dark] footer .quick :is(button,a,.cv-link){color:var(--muted)}
+[data-theme=dark] :focus-visible{outline-color:#89d4ff}
+[data-theme=dark] dialog{background:#17212cfb;box-shadow:0 20px 60px #0008;border-color:var(--line)}
+[data-theme=dark] dialog::backdrop{background:#020911a6}
+@media(max-width:860px){
+  [data-theme=dark] nav{background:#17212cfa}
+  [data-theme=dark] .current{background:var(--selected)}
+}
+/* Draw the point clouds additively against a blue-black field. */
+[data-theme=dark] #model,[data-theme=dark] .essay canvas{mix-blend-mode:screen}
+[data-theme=dark] .essay .thumb{background:linear-gradient(135deg,#101c2e,#0c1623,#152a40);isolation:isolate}
+[data-theme=dark] .expanded .stage{background:radial-gradient(ellipse,#0f2238,#070e18)}
+[data-theme=dark] .controls{background:#172638cf;border-color:var(--line);box-shadow:var(--card)}
+/* Skill levels retain their light-to-navy order and bar counts. */
+[data-theme=dark] .find{background:var(--surface);border-color:var(--rule);border-bottom-color:#809ab4}
+[data-theme=dark] .find:focus-within{border-bottom-color:var(--accent)}
+[data-theme=dark] .rack{background:#151f2be6}
+[data-theme=dark] #levels button[aria-pressed=true]{color:var(--hover);background:var(--selected);border-color:#5086af}
+[data-theme=dark] :is(#levels button,#clearFilter):hover{background:var(--wash)}
+[data-theme=dark] #levels button[aria-pressed=true]:hover{background:#284e70}
+[data-theme=dark] [data-l="1"]{--cap:#a7d3f3;--edge:#76accf}
+[data-theme=dark] [data-l="2"]{--cap:#2267a9;--edge:#5492c6}
+[data-theme=dark] [data-l="3"]{--cap:#16477f;--edge:#4975a1}
+[data-theme=dark] [data-l="4"]{--cap:#0b213f;--edge:#476587}
+[data-theme=dark] .rod:before{background:#08111c;box-shadow:inset 0 1px 3px #0007}
+[data-theme=dark] .rod .cap{box-shadow:inset 0 0 0 1px var(--edge),0 2px 4px #0003}
+[data-theme=dark] .rod:hover .cap{box-shadow:0 0 0 2px var(--accent),0 6px 14px #0007}
+[data-theme=dark] .rod:focus-visible .cap{outline-color:#a3daff;box-shadow:0 0 0 2px #061524}
+[data-theme=dark] #skillTip{background:var(--raised);border-color:var(--rule)}
+/* Personal correspondence. */
+[data-theme=dark] .personal .essay .policy{color:var(--text)}
+[data-theme=dark] .sample{background:var(--surface);color:var(--body);border-color:var(--rule)}
+[data-theme=dark] .sample summary{color:var(--hover)}
+[data-theme=dark] .sample summary:hover{background:var(--wash)}
+[data-theme=dark] .sample dt{color:var(--muted)}
+[data-theme=dark] .personal a.file-request{color:#071d32;background:var(--accent)}
+[data-theme=dark] .personal a.file-request:hover{background:var(--hover)}
+@media(forced-colors:active){
+  [data-theme=dark] :focus-visible,[data-theme=dark] .rod:focus-visible .cap{outline-color:Highlight}
+}

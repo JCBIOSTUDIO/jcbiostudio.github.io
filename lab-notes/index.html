@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://jcbiostudio.github.io/lab-notes/">
+<link rel="image_src" href="https://jcbiostudio.github.io/og-image.png">
+<meta name="description" content="Jiahao Chen — Research Specialist at CytoArchiLab, Faculty of Dentistry, The University of Hong Kong. Super-resolution and expansion microscopy at the nanoscale.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jiahao Chen">
+<meta property="og:title" content="Jiahao Chen — Cell Biology &amp; Microscopy">
+<meta property="og:description" content="Research Specialist at CytoArchiLab, Faculty of Dentistry, The University of Hong Kong. Super-resolution and expansion microscopy at the nanoscale.">
+<meta property="og:url" content="https://jcbiostudio.github.io/">
+<meta property="og:image" content="https://jcbiostudio.github.io/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jiahao Chen · B.S., Research Specialist at CytoArchiLab, The University of Hong Kong">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jiahao Chen — Cell Biology &amp; Microscopy">
+<meta name="twitter:description" content="Research Specialist at CytoArchiLab, Faculty of Dentistry, The University of Hong Kong. Super-resolution and expansion microscopy at the nanoscale.">
+<meta name="twitter:image" content="https://jcbiostudio.github.io/og-image.png">
+<meta name="twitter:image:alt" content="Jiahao Chen · B.S., Research Specialist at CytoArchiLab, The University of Hong Kong">
+<script>// Set the palette before the browser paints the page, including on direct links.
+(() => {
+  const root=document.documentElement;
+  const system=matchMedia('(prefers-color-scheme: dark)');
+  const key='jc-appearance';
+  function read(){
+    try{return localStorage.getItem(key)}catch{return null}
+  }
+  function apply(value){
+    const mode=['light','dark'].includes(value)?value:'system';
+    const theme=mode==='system'?(system.matches?'dark':'light'):mode;
+    const changed=theme!==root.dataset.theme;
+    root.dataset.mode=mode;
+    root.dataset.theme=theme;
+    if(changed)window.dispatchEvent(new Event('palettechange'));
+    document.querySelectorAll('[data-choice]').forEach(option=>{
+      option.setAttribute('aria-pressed',String(option.dataset.choice===mode));
+    });
+  }
+  apply(read());
+  system.addEventListener('change',()=>{if(root.dataset.mode==='system')apply('system')});
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)apply(read())});
+  window.addEventListener('pageshow',e=>{if(e.persisted)apply(read())});
+  document.addEventListener('DOMContentLoaded',()=>{
+    const picker=document.getElementById('appearance');
+    const trigger=document.getElementById('appearance-toggle');
+    const panel=document.getElementById('theme-options');
+    const options=Array.from(panel.querySelectorAll('button'));
+    apply(root.dataset.mode);
+    function show(open,restoreFocus=false){
+      panel.hidden=!open;
+      trigger.setAttribute('aria-expanded',String(open));
+      if(open)panel.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      else if(restoreFocus)trigger.focus({preventScroll:true});
+    }
+    trigger.onclick=()=>show(panel.hidden);
+    options.forEach(option=>option.onclick=()=>{
+      const mode=option.dataset.choice;
+      try{ localStorage.setItem(key,mode) }catch{}
+      apply(mode);
+      show(false,true);
+    });
+    picker.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!panel.hidden){show(false,true);return}
+      if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      if(panel.hidden){show(true);return}
+      const i=options.indexOf(document.activeElement);
+      const next=e.key==='Home'?0:e.key==='End'?options.length-1:i+(e.key==='ArrowUp'?-1:1);
+      options[(next+options.length)%options.length].focus();
+    });
+    function outside(e){if(!panel.hidden&&!picker.contains(e.target))show(false)}
+    document.addEventListener('pointerdown',outside);
+    document.addEventListener('focusin',outside);
+  });
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/jc.svg">
+<title>Jiahao Chen — Lab notes</title>
+<script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh'</script>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/theme.css">
+</head><body data-page="lab-notes" data-title="科研笔记">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 6 10 7 10-7"/></symbol>
+<symbol id="theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2 19 19M5 19l1.8-1.8M17.2 6.8 19 5"/></symbol>
+<symbol id="theme-moon" viewBox="0 0 24 24"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></symbol>
+<symbol id="theme-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13.5" rx="2"/><path d="M12 17.5V21m-4 0h8M4.5 15 14 5.5" /><path fill="currentColor" stroke="none" d="M3 15V5h10Z"/></symbol>
+</defs></svg>
+
+<header class="wrap"><a class="brand" data-route href="/" aria-label="Jiahao Chen"><img src="/jc.svg" width="32" height="32" alt=""></a>
+<nav id="nav"><a data-route href="/"><span class="en">Home</span><span class="zh">首页</span></a>
+<a data-route href="/research/"><span class="en">Research</span><span class="zh">研究方向</span></a>
+<a data-route href="/skills/"><span class="en">Skills</span><span class="zh">技能</span></a>
+<a data-route href="/lab-notes/" class="current" aria-current="page"><span class="en">Lab notes</span><span class="zh">科研笔记</span></a>
+<a data-route href="/about/"><span class="en">About</span><span class="zh">关于我</span></a></nav>
+<div class="right"><div id="appearance">
+  <button id="appearance-toggle" class="circle" aria-expanded="false" aria-controls="theme-options" aria-labelledby="theme-label">
+    <span id="theme-label" class="sr-theme"><span class="en">Appearance</span><span class="zh">外观</span></span>
+    <svg aria-hidden="true" class="theme-system"><use href="#theme-screen"/></svg>
+    <svg aria-hidden="true" class="theme-light"><use href="#theme-sun"/></svg>
+    <svg aria-hidden="true" class="theme-dark"><use href="#theme-moon"/></svg>
+  </button>
+  <div id="theme-options" hidden role="group" aria-labelledby="theme-label">
+    <button data-choice="light"><svg aria-hidden="true"><use href="#theme-sun"/></svg><span class="en">Light</span><span class="zh">浅色</span></button>
+    <button data-choice="dark"><svg aria-hidden="true"><use href="#theme-moon"/></svg><span class="en">Dark</span><span class="zh">深色</span></button>
+    <button data-choice="system"><svg aria-hidden="true"><use href="#theme-screen"/></svg><span class="en">Use system setting</span><span class="zh">跟随系统</span></button>
+  </div>
+</div>
+<button id="lang" aria-label="Switch to Chinese"><span>EN</span> / <span>中</span></button>
+<button class="outline" data-contact aria-haspopup="dialog"><svg aria-hidden="true"><use href="#mail"/></svg><span class="en">Email</span><span class="zh">邮箱</span></button>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div></header>
+<main class="wrap subpage"><h1><span class="en">Lab notes</span><span class="zh">科研笔记</span></h1><article class="essay"><div class="thumb"><canvas data-art="1" aria-hidden="true"></canvas></div>
+ <div><h2><span class="en">What does a picture prove?</span><span class="zh">一张图能证明什么？</span></h2><p><span class="en">Describing the physical world in natural language is inevitably imprecise and distorted. No matter how carefully we choose our words, language never fully captures reality. So we invented scientific notation, mathematics, concepts, and models to get closer—yet regardless of the language we use, translating an objective thing into a description always comes with a loss of information.</span><span class="zh">用自然语言描述现实世界，注定是不准确且失真的。无论措辞多么精确，语言始终难以还原客观世界的全貌。于是我们发明了科学语言、数学语言、概念与模型，试图尽可能逼近真实。可无论使用哪一种语言，在转译客观存在时，信息的损失总是难以避免。</span></p><p><span class="en">Images lose information too—constrained by the passage of time, the optical diffraction limit, the stochasticity of chemical reactions, and even perturbations introduced by observation itself. Still, an image remains one of the most effective and persuasive ways we have to describe physical reality.</span><span class="zh">图像同样会有信息损失，例如受制于时间的流逝、光学衍射极限、化学反应的不确定性，甚至来自观测本身的干扰——但它依然是我们描述客观世界最有效、也最具说服力的方式之一。</span></p><p><span class="en">Sometimes, after long hours of sample preparation, instrument alignment, and image acquisition, the most satisfying moment is being able to point at a corner of the screen and say, with quiet certainty:</span><span class="zh">有时候，经过漫长的样品制备、仪器调试和图像采集，我感到满足的，是能够指着屏幕上的某个角落，理直气壮地说一句：</span></p><p><span class="en"><strong>“Look—this is what it actually looks like.”</strong></span><span class="zh"><strong>“你看，它就长这样。”</strong></span></p><p><span class="en">Of course, the next few weeks will probably be spent proving that it really does.</span><span class="zh">当然，接下来的几周，我们可能都要用来证明它确实长这样。</span></p></div></article></main>
+<footer class="wrap"><span>© 2026 Jiahao Chen · CytoArchiLab, The University of Hong Kong</span><div class="quick"><button class="inline-email" data-contact aria-haspopup="dialog"><span class="en">Email</span><span class="zh">邮箱</span></button><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/jiahao-chen-36007332a" target="_blank" rel="noopener noreferrer">LinkedIn</a><span aria-hidden="true">·</span><span class="cv-link"><a href="/files/Jiahao-Chen-CV.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a></span></div></footer>
+<dialog id="contact" aria-labelledby="email-heading">
+<button class="circle" id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+<h2 id="email-heading"><span class="en">Email</span><span class="zh">电子邮箱</span></h2>
+<div class="addresses">
+<div><span data-zh="首选 · 机构邮箱">Preferred · Institutional</span><a href="mailto:chenj194@msu.edu">chenj194@msu.edu</a></div>
+<div><span data-zh="备用邮箱">Alternative</span><a href="mailto:jiahaochenalex@foxmail.com">jiahaochenalex@foxmail.com</a></div>
+</div>
+<div class="sig-line"><h3><span class="en">Email signature</span><span class="zh">邮件签名</span></h3><button id="copy" aria-live="polite" data-zh="复制签名">Copy signature</button></div>
+<div id="signature" lang="en" tabindex="0">Jiahao Chen
+Research Specialist
+CytoArchiLab, Faculty of Dentistry, The University of Hong Kong
+chenj194@msu.edu</div></dialog>
+<script src="/site.js"></script><script src="/art.js"></script><script src="/wechat.js" data-endpoint=""></script></body></html>

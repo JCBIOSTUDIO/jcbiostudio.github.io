@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 650" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sky" x1="0" y1=".2" x2="1" y2=".75">
+ <stop stop-color="#f7fbff"/><stop offset=".45" stop-color="#e8f5ff"/><stop offset="1" stop-color="#c2dafa"/>
+</linearGradient>
+<linearGradient id="back" x1=".5" y1=".1" x2=".9" y2=".85">
+ <stop stop-color="#fff"/><stop offset=".34" stop-color="#e1eaff"/><stop offset=".68" stop-color="#abc8ff"/><stop offset="1" stop-color="#70aafa"/>
+</linearGradient>
+<linearGradient id="edge" x1=".5" y1=".1" x2=".68" y2=".95">
+ <stop stop-color="#cae6ff"/><stop offset=".35" stop-color="#fff"/><stop offset=".8" stop-color="#81b9fb"/><stop offset="1" stop-color="#afc4ff"/>
+</linearGradient>
+<linearGradient id="blue" x1=".8" y1=".5" x2=".26" y2=".72">
+ <stop stop-color="#4a96ee"/><stop offset=".16" stop-color="#9ec7ff"/><stop offset=".6" stop-color="#e4f7ff"/><stop offset="1" stop-color="#f1f9ff"/>
+</linearGradient>
+<linearGradient id="film" x1=".18" y1=".5" x2=".94" y2=".58">
+ <stop stop-color="#f1faff" stop-opacity=".15"/><stop offset=".6" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity=".26"/>
+</linearGradient>
+<radialGradient id="pool"><stop stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v650H0z"/>
+<path fill="url(#back)" d="M500 700C930 424 698 132 1081 -20L1660 -32V690Z"/>
+<path fill="url(#edge)" d="M423 698C1016 516 690 143 1260 -14L1598 -85 1700 740Z"/>
+<path fill="url(#blue)" d="M584 692C1028 552 892 222 1512 -62L1660 -90V713Z"/>
+<path fill="url(#film)" stroke="white" stroke-opacity=".48" d="M420 735C983 524 1267 653 1620 19L1670 694Z"/>
+<path fill="url(#edge)" opacity=".65" d="M748 705C1090 496 1334 686 1650 182V712Z"/>
+<path fill="url(#film)" d="M340 681C1002 504 1204 777 1650 319V685Z"/>
+<ellipse fill="url(#pool)" cx="1105" cy="311" rx="522" ry="382"/>
+</svg>
